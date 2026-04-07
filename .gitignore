@@ -1,0 +1,19 @@
+# Unity folders
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+
+# VS / IDE
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.unityproj
+
+# OS files
+.DS_Store
+Thumbs.db

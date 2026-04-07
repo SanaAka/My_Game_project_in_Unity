@@ -1,0 +1,42 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FollowPlayerX : MonoBehaviour
+{
+    public GameObject plane;
+    private Vector3 offset;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        // Try to auto-assign the plane if the reference wasn't set in the Inspector
+        if (plane == null)
+        {
+            // common options: tagged "Player", named "Player", or named "Plane"
+            plane = GameObject.FindWithTag("Player");
+            if (plane == null)
+                plane = GameObject.Find("Player");
+            if (plane == null)
+                plane = GameObject.Find("Plane");
+        }
+
+        if (plane == null)
+        {
+            Debug.LogError("FollowPlayerX: 'plane' is not assigned and could not be found in the scene.");
+            return;
+        }
+
+        // calculate the initial offset between this camera and the plane
+        offset = transform.position - plane.transform.position;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (plane == null)
+            return; // avoid throwing when plane is missing
+
+        transform.position = plane.transform.position + offset;
+    }
+}

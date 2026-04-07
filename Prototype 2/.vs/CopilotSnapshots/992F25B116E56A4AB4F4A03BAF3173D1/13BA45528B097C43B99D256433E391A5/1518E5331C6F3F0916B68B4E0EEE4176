@@ -1,0 +1,10 @@
+﻿using UnityEngine;
+
+public class DetectCollisions : MonoBehaviour
+{
+    void OnCollisionEnter(Collision collision)
+    {
+        Destroy(gameObject);
+        Destroy(collision.gameObject);
+    }
+}
